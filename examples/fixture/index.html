@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Tidewater</title>
+<style>
+body{margin:0;background:#0e2a33;color:#eaf3ee;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+.hero{height:100vh;display:grid;place-content:center;text-align:center}
+h1{font-size:12vw;line-height:.9;margin:0;letter-spacing:-.05em}h1 span{display:inline-block;animation:rise 900ms cubic-bezier(.16,1,.3,1) both}
+h1 span:nth-child(2){animation-delay:80ms}h1 span:nth-child(3){animation-delay:160ms}h1 span:nth-child(4){animation-delay:240ms}
+@keyframes rise{from{transform:translateY(120px);opacity:0}to{transform:translateY(0);opacity:1}}
+.buoy{width:60px;height:60px;border-radius:50%;background:#ff7a45;margin:40px auto;animation:bob 2400ms ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+section{min-height:100vh;display:grid;place-items:center}
+.card{width:320px;height:220px;background:#ffcf70;opacity:0}.boat{width:180px;height:80px;background:#eaf3ee}
+button{font:inherit;padding:14px 26px;border:0;background:#ff7a45;transition:transform 180ms cubic-bezier(.34,1.56,.64,1)}button:hover{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="hero"><h1><span>T</span><span>i</span><span>d</span><span>e</span></h1><div class="buoy"></div><button>Set sail</button></div>
+<section><div class="card"></div></section><section><div class="boat"></div></section><section></section>
+<script>
+// Script-driven on purpose: a 700ms cubic-out reveal and a scroll-scrubbed boat.
+const card=document.querySelector('.card'),boat=document.querySelector('.boat');
+new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const s=performance.now();
+ (function f(n){const t=Math.min(1,Math.max(0,(n-s)/700)),p=1-(1-t)**3;card.style.transform=`translateY(${80*(1-p)}px)`;card.style.opacity=p;if(t<1)requestAnimationFrame(f)})(s)}).observe(card);
+(function g(){boat.style.transform=`translateX(${scrollY*.2-200}px)`;requestAnimationFrame(g)})();
+</script></html>

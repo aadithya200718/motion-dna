@@ -1,0 +1,13 @@
+{
+  "name": "motion-dna",
+  "version": "0.1.0",
+  "description": "Point it at a website, get its motion as a spec your coding agent can use: timings, easings and scroll behaviour in MOTION.md plus a working demo.",
+  "type": "module",
+  "bin": { "motion-dna": "bin/motion-dna.js" },
+  "files": ["bin", "src", "skills"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["animation", "motion", "easing", "design-tokens", "agent-skills", "claude-code", "codex", "gsap"],
+  "license": "MIT",
+  "dependencies": { "playwright-core": "^1.66.1" }
+}
