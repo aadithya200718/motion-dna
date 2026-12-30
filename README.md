@@ -8,6 +8,8 @@
 npx github:aadithya200718/motion-dna linear.app
 ```
 
+[See the live demo](https://aadithya200718.github.io/motion-dna/).
+
 You get three files:
 
 | File | What it is |
